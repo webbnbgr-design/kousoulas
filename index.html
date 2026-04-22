@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="el" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Λογιστικό Γραφείο Κούσουλας Σταύρος | Μεσολόγγι</title>
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        corp: {
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                            600: '#475569',
+                            DEFAULT: '#C5A059', // Theme accent
+                        },
+                        accent: '#C5A059',
+                    },
+                    borderRadius: {
+                        '3xl': '1.5rem',
+                        '4xl': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #c5a059;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --mesh-blue: rgba(15, 23, 42, 0.03);
+            --mesh-gold: rgba(197, 160, 89, 0.05);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--primary);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(at 0% 0%, var(--mesh-gold) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, var(--mesh-blue) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, var(--mesh-gold) 0, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .main-container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .glass-nav {
+            height: auto;
+            min-height: 80px;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 50;
+            position: sticky;
+            top: 0;
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .glass-nav {
+                flex-direction: row;
+                padding: 0 4rem;
+                height: 80px;
+            }
+        }
+        
+        .content-wrapper {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            padding: 2.5rem 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        @media (min-width: 1024px) {
+            .content-wrapper {
+                grid-template-columns: 440px 1fr;
+                padding: 4rem 4rem 5rem;
+                height: calc(100vh - 80px);
+                overflow: hidden;
+            }
+            .scroll-column {
+                overflow-y: auto;
+                padding-right: 1.5rem;
+                scrollbar-width: thin;
+                scrollbar-color: #cbd5e1 transparent;
+            }
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .bento-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 2.5rem;
+            padding: 2.5rem;
+            box-shadow: 
+                0 4px 6px -1px rgba(0,0,0,0.02),
+                0 20px 40px -12px rgba(0,0,0,0.03);
+            border: 1px solid rgba(255,255,255,0.8);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.08);
+            border-color: rgba(197, 160, 89, 0.3);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .card-services {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e293b 100%);
+            color: var(--white);
+            border: none;
+        }
+
+        .service-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        .service-item:hover {
+            padding-left: 0.5rem;
+            background: rgba(197, 160, 89, 0.05);
+        }
+
+        .service-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        /* Custom scrollbar */
+        .scroll-column::-webkit-scrollbar {
+            width: 4px;
+        }
+        .scroll-column::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .scroll-column::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            border: none;
+            filter: grayscale(0.4) contrast(1.1) brightness(0.9);
+            transition: filter 0.5s ease;
+        }
+        .map-frame:hover {
+            filter: grayscale(0) contrast(1) brightness(1);
+        }
+
+        .status-badge {
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            font-weight: 900;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-open { background: rgba(34, 197, 94, 0.1); color: #16a34a; }
+        .status-closed { background: rgba(239, 68, 68, 0.1); color: #dc2626; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .float-anim { animation: float 6s ease-in-out infinite; }
+
+        footer {
+            padding: 3rem 0;
+            width: 100%;
+            text-align: center;
+            background: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="main-container">
+        <!-- Navigation -->
+        <nav class="glass-nav">
+            <div class="flex items-center">
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-12 h-12 bg-corp rounded-xl flex items-center justify-center text-white shadow-xl shadow-accent/20 group-hover:rotate-12 transition-transform duration-500">
+                        <i data-lucide="line-chart" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex flex-col -space-y-1">
+                        <span class="text-2xl font-black uppercase tracking-tighter text-corp-900 leading-none">Κούσουλας</span>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-[9px] font-bold text-accent uppercase tracking-widest">Σταύρος • Λογιστής</span>
+                            <div id="office-status-nav" class="status-badge"></div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="flex items-center space-x-8">
+                <a href="#services-card" class="text-[11px] font-black text-corp-800/60 hover:text-accent transition-all uppercase tracking-[0.2em] relative group">
+                    Υπηρεσίες
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#about-card" class="text-[11px] font-black text-corp-800/60 hover:text-accent transition-all uppercase tracking-[0.2em] relative group">
+                    Το Γραφείο
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#contact-card" class="text-[11px] font-black text-corp-800/60 hover:text-accent transition-all uppercase tracking-[0.2em] relative group">
+                    Επικοινωνία
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300"></span>
+                </a>
+            </div>
+
+            <a href="tel:2631025510" class="bg-corp-900 group hover:bg-accent text-white px-8 py-3.5 rounded-2xl text-[11px] font-black transition-all shadow-2xl hover:shadow-accent/40 flex items-center space-x-3">
+                <i data-lucide="phone" class="w-4 h-4 group-hover:animate-bounce"></i>
+                <span class="tracking-widest">ΑΜΕΣΗ ΚΛΗΣΗ</span>
+            </a>
+        </nav>
+
+        <main class="content-wrapper">
+            <!-- Hero Side (Left) -->
+            <section class="flex flex-col justify-center space-y-10 lg:h-full">
+                <div class="space-y-6">
+                    <div class="inline-flex items-center space-x-3 px-5 py-2.5 bg-white border border-slate-100 text-corp-900 rounded-full shadow-sm">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+                        </span>
+                        <span class="text-[10px] font-black uppercase tracking-[0.2em] opacity-80">Messolonghi Business Hub</span>
+                    </div>
+                    
+                    <h1 class="text-6xl md:text-8xl lg:text-7xl xl:text-8xl font-black text-corp-900 leading-[0.9] tracking-[ -0.05em]">
+                        Λογιστική <br>
+                        <span class="text-accent">Στρατηγική</span> <br>
+                        & <span class="italic font-light">Συνέπεια</span>
+                    </h1>
+                    
+                    <p class="text-corp-800/60 text-xl font-medium leading-relaxed max-w-sm">
+                        Υποστηρίζουμε την ανάπτυξη της επιχείρησής σας με σύγχρονες φοροτεχνικές λύσεις.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center gap-6">
+                    <a href="tel:2631025510" class="w-full sm:w-auto bg-corp-900 text-white px-12 py-6 rounded-[2rem] text-xl font-black hover:bg-accent hover:scale-105 active:scale-95 transition-all shadow-[0_20px_50px_-10px_rgba(15,23,42,0.3)] flex items-center justify-center space-x-4">
+                        <i data-lucide="phone-call" class="w-7 h-7"></i>
+                        <span>26310 25510</span>
+                    </a>
+                </div>
+
+                <div class="flex items-center space-x-6">
+                    <div class="flex -space-x-4">
+                        <img src="https://ui-avatars.com/api/?name=Stavros&background=0F172A&color=fff&bold=true" class="w-12 h-12 rounded-full border-4 border-white shadow-lg" alt="Team">
+                        <div class="w-12 h-12 rounded-full border-4 border-white bg-accent shadow-lg flex items-center justify-center text-white text-xs font-black italic">5.0</div>
+                    </div>
+                    <div>
+                        <div class="flex space-x-1 mb-1">
+                            <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        </div>
+                        <p class="text-[10px] font-black text-corp-900 uppercase opacity-40 tracking-widest">Εγκεκριμένο Γραφείο Μεσολόγγι</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bento Grid (Right) -->
+            <section class="scroll-column h-full">
+                <div class="bento-grid">
+                    <!-- Services Card -->
+                    <div id="services-card" class="bento-card card-services sm:col-span-1 row-span-1 relative overflow-hidden group">
+                        <div class="absolute -bottom-10 -right-10 text-white/5 transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-1000">
+                            <i data-lucide="briefcase" class="w-64 h-64"></i>
+                        </div>
+                        <div class="relative z-10 h-full flex flex-col">
+                            <h3 class="text-3xl font-black text-accent mb-8 uppercase tracking-tighter">Υπηρεσίες</h3>
+                            <div class="space-y-2">
+                                <div class="service-item">
+                                    <div class="service-dot mr-4"></div>
+                                    <span class="text-sm font-bold tracking-tight">Τήρηση & Ενημέρωση Βιβλίων</span>
+                                </div>
+                                <div class="service-item">
+                                    <div class="service-dot mr-4"></div>
+                                    <span class="text-sm font-bold tracking-tight">Φορολογικές Δηλώσεις (Ε1, Ε2, Ε9)</span>
+                                </div>
+                                <div class="service-item">
+                                    <div class="service-dot mr-4"></div>
+                                    <span class="text-sm font-bold tracking-tight">Ενάρξεις & Διακοπές Επιχειρήσεων</span>
+                                </div>
+                                <div class="service-item">
+                                    <div class="service-dot mr-4"></div>
+                                    <span class="text-sm font-bold tracking-tight">Μισθοδοσία & Ασφαλιστικά</span>
+                                </div>
+                                <div class="service-item">
+                                    <div class="service-dot mr-4"></div>
+                                    <span class="text-sm font-bold tracking-tight">Συμβουλευτική & Business Plan</span>
+                                </div>
+                                <div class="service-item">
+                                    <div class="service-dot mr-4"></div>
+                                    <span class="text-sm font-bold tracking-tight">Ρυθμίσεις Οφειλών</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trust Card -->
+                    <div class="bento-card col-span-1 group">
+                        <div class="flex flex-col h-full">
+                            <h3 class="text-xl font-black text-corp-900 mb-2 uppercase tracking-tight">Google Review</h3>
+                            <p class="text-[11px] text-corp-800 opacity-40 font-bold uppercase tracking-widest leading-tight mb-8">
+                                Η βαθμολογία μας αντικατοπτρίζει την ποιότητα.
+                            </p>
+                            
+                            <div class="flex items-baseline space-x-3 mb-4">
+                                <span class="text-5xl font-black text-corp-900 tracking-tighter">5.0</span>
+                                <span class="text-corp-800 opacity-40 font-bold">/ 5.0</span>
+                            </div>
+                            
+                            <div class="flex text-[#fbbf24] space-x-1 mb-8 group-hover:translate-x-1 transition-transform">
+                                <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                                <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                                <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                                <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                                <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                            </div>
+                            
+                            <div class="mt-auto">
+                                <div class="inline-flex items-center space-x-2 px-4 py-2 bg-slate-900 text-[10px] font-black text-white rounded-xl tracking-widest uppercase">
+                                    <i data-lucide="check-circle" class="w-3 h-3 text-green-400"></i>
+                                    <span>Verified Client Success</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Details Card (The "About" Content) -->
+                    <div id="about-card" class="bento-card sm:col-span-2">
+                        <div class="grid lg:grid-cols-2 gap-12 items-center h-full">
+                            <div class="relative rounded-3xl overflow-hidden aspect-video lg:aspect-auto h-full shadow-2xl group">
+                                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=1000" class="absolute inset-0 w-full h-full object-cover scale-110 group-hover:scale-100 transition-transform duration-1000" alt="Consultation">
+                                <div class="absolute inset-0 bg-gradient-to-t from-corp-900 via-transparent to-transparent flex items-end p-8">
+                                    <div class="space-y-1">
+                                        <p class="text-accent font-black text-xs uppercase tracking-[0.3em]">Accountant Excellence</p>
+                                        <p class="text-white text-2xl font-black tracking-tight">Προσωπική Προσέγγιση</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-6">
+                                <div class="space-y-4">
+                                    <h3 class="text-2xl font-black text-corp-900 uppercase tracking-tighter">Το Γραφείο μας</h3>
+                                    <p class="text-base font-medium text-corp-800/80 leading-relaxed">
+                                        Με έδρα την ιστορική πόλη του Μεσολογγίου, το γραφείο μας αποτελεί σημείο αναφοράς για τη φορολογική υποστήριξη μικρών και μεγάλων επιχειρήσεων. 
+                                    </p>
+                                    <p class="text-base font-medium text-corp-800/80 leading-relaxed">
+                                        Εξειδικευόμαστε στον ψηφιακό μετασχηματισμό των λογιστικών διαδικασιών (myDATA) και προσφέρουμε συμβουλευτική υψηλού επιπέδου.
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap gap-3 pt-4">
+                                    <div class="px-5 py-2.5 bg-white border border-slate-100 text-corp-900 text-xs font-black rounded-2xl shadow-sm flex items-center space-x-2">
+                                        <div class="w-1.5 h-1.5 bg-accent rounded-full"></div>
+                                        <span>myDATA Expert</span>
+                                    </div>
+                                    <div class="px-5 py-2.5 bg-white border border-slate-100 text-corp-900 text-xs font-black rounded-2xl shadow-sm flex items-center space-x-2">
+                                        <div class="w-1.5 h-1.5 bg-accent rounded-full"></div>
+                                        <span>Corporate Law</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Card -->
+                    <div id="contact-card" class="bento-card col-span-1">
+                        <div class="flex flex-col h-full">
+                            <div class="mb-8">
+                                <h3 class="text-xl font-black text-corp-900 uppercase tracking-tight">Στοιχεία Επικοινωνίας</h3>
+                                <p class="text-[10px] text-accent font-black uppercase tracking-[0.2em] mt-1 italic">Messolonghi, Greece</p>
+                            </div>
+                            
+                            <div class="space-y-6 mt-auto">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <i data-lucide="map-pin" class="w-5 h-5 text-corp-900"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] font-black text-corp-800/40 uppercase tracking-widest mb-1">Διεύθυνση</p>
+                                        <p class="text-sm font-bold text-corp-800">Ιωσήφ Ρωγών 14, Μεσολόγγι <br>Τ.Κ. 302 00</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <i data-lucide="clock" class="w-5 h-5 text-corp-900"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] font-black text-corp-800/40 uppercase tracking-widest mb-1">Ωράριο</p>
+                                        <p class="text-sm font-bold text-corp-800">Δευτ - Παρ: 09:00 - 14:00 <br>Απογεύματα: Κατόπιν Ραντεβού</p>
+                                    </div>
+                                </div>
+                                
+                                <a href="tel:2631025510" class="group flex items-center justify-between p-4 bg-corp-900 rounded-2xl hover:bg-accent transition-all duration-300">
+                                    <div class="flex items-center space-x-3">
+                                        <i data-lucide="phone" class="w-5 h-5 text-white"></i>
+                                        <span class="text-xl font-black text-white tracking-tighter">26310 25510</span>
+                                    </div>
+                                    <i data-lucide="arrow-up-right" class="w-5 h-5 text-white/50 group-hover:text-white transition-colors"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Card -->
+                    <div class="bento-card col-span-1 p-0 overflow-hidden relative border-none hover:transform-none">
+                        <iframe 
+                            class="map-frame"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3148.45266847844!2d21.4282363!3d38.3688!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135e69e4a3b6833d%3A0x6b8f385c7c259837!2zzpnPic-Dzq7PhCDOoc-JzrPPjs69IDE0LCDOnM61z4POv867z4zOs86zzrkgMzAyIDAw!5e0!3m2!1sel!2sgr!4v1713800000000!5m2!1sel!2sgr" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="mt-auto">
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8 px-8">
+                <span class="font-black uppercase tracking-[0.4em] text-[9px] text-corp-900/40">© 2024 Λογιστικό Γραφείο Κούσουλας Σταύρος</span>
+                <div class="flex items-center space-x-6">
+                    <span class="font-bold text-[9px] uppercase tracking-widest text-corp-900/20">All Rights Reserved</span>
+                    <span class="h-1 w-1 bg-accent rounded-full"></span>
+                    <a href="#" class="font-black text-[9px] uppercase tracking-widest text-corp-900 hover:text-accent transition-colors">Developed by WebBnb</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Office Status Checker
+        function updateStatus() {
+            const now = new Date();
+            const greeceTime = new Date(now.toLocaleString("en-US", {timeZone: "Europe/Athens"}));
+            const hours = greeceTime.getHours();
+            const day = greeceTime.getDay(); // 0 = Sunday, 6 = Saturday
+            
+            const isOpen = day >= 1 && day <= 5 && hours >= 9 && hours < 17; // General business hours for testing
+            const statusBadge = document.getElementById('office-status-nav');
+            
+            if (isOpen) {
+                statusBadge.className = 'status-badge status-open';
+                statusBadge.innerHTML = '<span class="flex h-1 w-1 rounded-full bg-green-500"></span> OPEN NOW';
+            } else {
+                statusBadge.className = 'status-badge status-closed';
+                statusBadge.innerHTML = '<span class="flex h-1 w-1 rounded-full bg-red-500"></span> BY APPOINTMENT';
+            }
+        }
+        
+        updateStatus();
+        setInterval(updateStatus, 60000);
+
+        // Smooth scroll refinement
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                e.preventDefault();
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                    
+                    // Flash effect
+                    targetElement.style.borderColor = 'var(--accent)';
+                    targetElement.style.borderWidth = '2px';
+                    setTimeout(() => {
+                        targetElement.style.borderColor = 'rgba(255,255,255,0.8)';
+                        targetElement.style.borderWidth = '1px';
+                    }, 1500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
